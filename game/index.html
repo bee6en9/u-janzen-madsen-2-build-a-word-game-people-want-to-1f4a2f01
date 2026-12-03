@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOUNDALIKE — Twin or No Twin?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0d17'/%3E%3Ctext x='32' y='46' font-size='38' font-family='Verdana,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffd23f'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ START / HOW TO PLAY ============ -->
+  <section id="screen-start" class="screen">
+    <p class="kicker">A WORD GAME ABOUT SOUND, NOT SPELLING</p>
+    <h1>SOUND<span class="accent">ALIKE</span></h1>
+    <p class="tagline">Twin or No Twin?</p>
+
+    <div class="example">
+      <span class="example-word">NIGHT</span>
+      <span class="example-arrow">&rarr;</span>
+      <span class="example-word twin">KNIGHT</span>
+      <span class="example-note">same sound &middot; different spelling</span>
+    </div>
+
+    <ol class="rules">
+      <li><b>1.</b> A word appears. Type the word that <b>sounds the same</b> but is spelled differently.</li>
+      <li><b>2.</b> Some words have <b>no twin</b> at all. When you are sure, hit <b class="no-twin-word">NO TWIN</b> instead of typing.</li>
+      <li><b>3.</b> <b>10 rounds</b>, 20 seconds each, <b>3 lives</b>. Right answers build your streak &mdash; a streak multiplies your points.</li>
+    </ol>
+
+    <p class="controls">Controls: type + <kbd>Enter</kbd> to answer &middot; click <b>NO TWIN</b> or press <kbd>N</kbd> &middot; <kbd>Enter</kbd> for the next round</p>
+
+    <button id="btn-start" class="btn big">START &mdash; 10 ROUNDS</button>
+    <p class="foot">120 twin pairs &middot; 63 words with no twin &middot; no internet needed</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-item"><span class="hud-label">ROUND</span><span id="hud-round" class="hud-value">1/10</span></div>
+      <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">STREAK</span><span id="hud-streak" class="hud-value">&times;1</span></div>
+      <div class="hud-item"><span class="hud-label">LIVES</span><span id="hud-lives" class="hud-value lives">&hearts;&hearts;&hearts;</span></div>
+      <div class="hud-item"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">20</span></div>
+    </header>
+    <div id="timer-bar"><div id="timer-fill"></div></div>
+
+    <div class="round-row">
+      <div id="round-dots" class="round-dots" aria-hidden="true"></div>
+      <span id="tier-label" class="tier-label">TIER: EASY</span>
+    </div>
+
+    <p class="prompt-label">TYPE ITS TWIN &mdash; OR SAY NO TWIN</p>
+    <p id="prompt-word" class="prompt-word">NIGHT</p>
+    <p id="prompt-hint" class="prompt-hint">It has a twin somewhere. Find it.</p>
+
+    <div class="answer-row">
+      <input id="answer" type="text" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" maxlength="14" placeholder="TYPE ITS TWIN HERE">
+      <button id="btn-submit" class="btn">GUESS</button>
+    </div>
+    <button id="btn-notwin" class="btn no-twin">NO TWIN &mdash; this word has no twin</button>
+
+    <div id="feedback" class="feedback hidden">
+      <p id="feedback-title" class="feedback-title"></p>
+      <p id="feedback-line" class="feedback-line"></p>
+      <p id="feedback-points" class="feedback-points"></p>
+      <button id="btn-next" class="btn big">NEXT WORD &rsaquo;</button>
+    </div>
+
+    <!-- Sound-wave motif: the game's identity is sound, so a quiet row of
+         equalizer bars fills the bottom of the play screen. Decorative
+         only; it carries no information. -->
+    <svg class="wave" viewBox="0 0 640 48" aria-hidden="true">
+      <g fill="#9d8cff">
+        <rect x="8" y="18" width="8" height="12" rx="4"/>
+        <rect x="28" y="10" width="8" height="28" rx="4"/>
+        <rect x="48" y="20" width="8" height="8" rx="4"/>
+        <rect x="68" y="6" width="8" height="36" rx="4"/>
+        <rect x="88" y="14" width="8" height="20" rx="4"/>
+        <rect x="108" y="22" width="8" height="6" rx="4"/>
+        <rect x="128" y="8" width="8" height="32" rx="4"/>
+        <rect x="148" y="16" width="8" height="16" rx="4"/>
+        <rect x="168" y="4" width="8" height="40" rx="4"/>
+        <rect x="188" y="12" width="8" height="24" rx="4"/>
+        <rect x="208" y="20" width="8" height="8" rx="4"/>
+        <rect x="228" y="8" width="8" height="32" rx="4"/>
+        <rect x="248" y="18" width="8" height="12" rx="4"/>
+        <rect x="268" y="6" width="8" height="36" rx="4"/>
+        <rect x="288" y="14" width="8" height="20" rx="4"/>
+        <rect x="308" y="22" width="8" height="6" rx="4"/>
+      </g>
+      <g fill="#ffd23f">
+        <rect x="328" y="22" width="8" height="6" rx="4"/>
+        <rect x="348" y="14" width="8" height="20" rx="4"/>
+        <rect x="368" y="6" width="8" height="36" rx="4"/>
+        <rect x="388" y="18" width="8" height="12" rx="4"/>
+        <rect x="408" y="8" width="8" height="32" rx="4"/>
+        <rect x="428" y="20" width="8" height="8" rx="4"/>
+        <rect x="448" y="12" width="8" height="24" rx="4"/>
+        <rect x="468" y="4" width="8" height="40" rx="4"/>
+        <rect x="488" y="16" width="8" height="16" rx="4"/>
+        <rect x="508" y="8" width="8" height="32" rx="4"/>
+        <rect x="528" y="22" width="8" height="6" rx="4"/>
+        <rect x="548" y="14" width="8" height="20" rx="4"/>
+        <rect x="568" y="6" width="8" height="36" rx="4"/>
+        <rect x="588" y="20" width="8" height="8" rx="4"/>
+        <rect x="608" y="10" width="8" height="28" rx="4"/>
+        <rect x="628" y="18" width="8" height="12" rx="4"/>
+      </g>
+    </svg>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen hidden">
+    <p class="kicker">GAME OVER</p>
+    <h1 class="end-title">SOUND<span class="accent">ALIKE</span></h1>
+    <p class="final-label">FINAL SCORE</p>
+    <p id="final-score" class="final-score">0</p>
+    <p id="final-verdict" class="final-verdict"></p>
+
+    <div class="stats">
+      <div class="stat"><span id="stat-correct" class="stat-value">0/10</span><span class="stat-label">CORRECT</span></div>
+      <div class="stat"><span id="stat-streak" class="stat-value">&times;1</span><span class="stat-label">BEST STREAK</span></div>
+      <div class="stat"><span id="stat-lives" class="stat-value">3</span><span class="stat-label">LIVES LEFT</span></div>
+    </div>
+
+    <p id="stat-hardest" class="hardest"></p>
+    <button id="btn-again" class="btn big">PLAY AGAIN</button>
+    <p class="foot">Tip: the twin is always spelled differently &mdash; never the same word twice.</p>
+  </section>
+
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

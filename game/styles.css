@@ -1,0 +1,215 @@
+/* styles.css — the look of SOUNDALIKE.
+   Dark stage, one giant word, two loud colours: yellow for the twin,
+   purple for the NO TWIN decision. Everything a player must read at a
+   glance is 28px or bigger; the prompt word is 120px. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0d0d17;
+  color: #f5f2e8;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app { max-width: 880px; margin: 0 auto; padding: 14px 24px 24px; }
+.hidden { display: none !important; }
+.screen { text-align: center; }
+
+/* ---------- start screen ---------- */
+.kicker {
+  letter-spacing: 0.27em; font-size: 15px; font-weight: bold;
+  color: #9d8cff; margin-bottom: 10px;
+}
+h1 { font-size: 76px; line-height: 0.95; letter-spacing: 0.03em; font-weight: 900; }
+h1 .accent, .accent { color: #ffd23f; }
+.tagline { font-size: 28px; color: #ffd23f; font-weight: bold; margin: 4px 0 18px; }
+
+.example {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  background: #1a1a2e; border: 2px solid #33335c; border-radius: 14px;
+  padding: 12px 16px; margin-bottom: 14px; flex-wrap: wrap;
+}
+.example-word { font-size: 44px; font-weight: 900; letter-spacing: 0.05em; }
+.example-word.twin { color: #ffd23f; }
+.example-arrow { font-size: 36px; color: #9d8cff; font-weight: bold; }
+.example-note { font-size: 16px; color: #b9b9c9; width: 100%; }
+
+.rules { text-align: left; list-style: none; margin: 0 auto 16px; max-width: 640px; }
+.rules li {
+  font-size: 19px; line-height: 1.4; padding: 8px 14px;
+  background: #141428; border-left: 6px solid #ffd23f; border-radius: 8px;
+  margin-bottom: 8px;
+}
+.rules li:nth-child(2) { border-left-color: #9d8cff; }
+.rules li:nth-child(3) { border-left-color: #3ddc84; }
+.no-twin-word { color: #c9b8ff; }
+
+.controls { font-size: 17px; color: #b9b9c9; margin-bottom: 12px; }
+.controls kbd {
+  background: #2a2a44; border: 1px solid #55557a; border-bottom-width: 3px;
+  border-radius: 5px; padding: 1px 8px; font-family: inherit; color: #fff;
+}
+.foot { font-size: 15px; color: #8a8aa3; margin-top: 10px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  font-family: inherit; font-size: 22px; font-weight: 900; letter-spacing: 0.05em;
+  background: #ffd23f; color: #1a1400; border: none; border-radius: 12px;
+  padding: 14px 26px; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn:active { transform: translateY(2px); }
+.btn.big { font-size: 24px; padding: 14px 36px; }
+.btn.no-twin {
+  display: block; width: 100%; max-width: 640px; margin: 14px auto 0;
+  background: #6a4de0; color: #fff; font-size: 24px; padding: 18px 20px;
+}
+
+/* ---------- play screen / HUD ---------- */
+.hud {
+  display: flex; justify-content: space-between; gap: 8px;
+  background: #1a1a2e; border: 2px solid #33335c; border-radius: 12px;
+  padding: 12px 18px; margin-bottom: 10px;
+}
+.hud-item { display: flex; flex-direction: column; }
+.hud-label { font-size: 13px; letter-spacing: 0.15em; color: #8a8aa3; font-weight: bold; }
+.hud-value { font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.hud-value.lives { color: #ff5c7a; letter-spacing: 2px; }
+#hud-time.low { color: #ff5c7a; }
+
+#timer-bar { height: 10px; background: #262640; border-radius: 5px; overflow: hidden; margin-bottom: 12px; }
+#timer-fill { height: 100%; width: 100%; background: #3ddc84; }
+/* Timer bar follows the tier colour (EASY green, MEDIUM yellow, HARD
+   orange). These rules sit before .low on purpose: same specificity, so
+   the later .low rule still wins and the bar turns red under 6 seconds. */
+#timer-fill.tier-easy { background: #3ddc84; }
+#timer-fill.tier-medium { background: #ffd23f; }
+#timer-fill.tier-hard { background: #ff8c42; }
+#timer-fill.low { background: #ff5c7a; }
+
+/* Round progress: 10 dots plus the tier label, so the climb from EASY
+   to HARD is visible and the play screen stops being empty dark space. */
+.round-row {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin-bottom: 12px;
+}
+.round-dots { display: flex; gap: 8px; }
+.dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #33335c; border: 2px solid #55557a;
+}
+.dot.done { background: #3ddc84; border-color: #3ddc84; }
+.dot.current { background: #ffd23f; border-color: #ffd23f; transform: scale(1.25); }
+.tier-label {
+  font-size: 15px; font-weight: 900; letter-spacing: 0.15em; color: #ffd23f;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+/* Tier accent colours: EASY green, MEDIUM yellow, HARD red — the climb
+   reads at a glance even on a thumbnail contact sheet. Colour only;
+   no size, spacing or layout changes. */
+.tier-label.tier-easy { color: #3ddc84; }
+.tier-label.tier-medium { color: #ffd23f; }
+.tier-label.tier-hard { color: #ff5c7a; }
+
+.prompt-label { font-size: 17px; letter-spacing: 0.18em; color: #9d8cff; font-weight: bold; }
+.prompt-word {
+  font-size: 108px; line-height: 1.02; font-weight: 900; letter-spacing: 0.04em;
+  margin: 2px 0; text-shadow: 0 4px 0 #2a2a44;
+}
+.prompt-hint { font-size: 18px; color: #b9b9c9; margin-bottom: 18px; }
+
+.answer-row { display: flex; gap: 12px; max-width: 640px; margin: 0 auto; }
+#answer {
+  flex: 1; font-family: inherit; font-size: 30px; font-weight: 900;
+  letter-spacing: 2px; text-transform: uppercase; text-align: center;
+  background: #fff; color: #111; border: 4px solid #ffd23f; border-radius: 12px;
+  padding: 14px 10px; min-width: 0;
+}
+#answer:focus { outline: none; border-color: #fff; }
+#answer:disabled { background: #d8d8d8; }
+
+/* ---------- feedback ---------- */
+.feedback {
+  margin: 18px auto 0; max-width: 640px; border-radius: 14px; padding: 14px 18px;
+}
+.feedback.good { background: #0d3b22; border: 3px solid #3ddc84; }
+.feedback.bad { background: #3b0d1c; border: 3px solid #ff5c7a; }
+.feedback-title { font-size: 36px; font-weight: 900; }
+.feedback.good .feedback-title { color: #3ddc84; }
+.feedback.bad .feedback-title { color: #ff5c7a; }
+.feedback-line { font-size: 23px; margin: 6px 0; }
+.feedback-line b { color: #ffd23f; }
+.feedback-points { font-size: 26px; font-weight: 900; color: #ffd23f; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+
+/* Sound-wave motif under the play screen: decorative equalizer bars. */
+.wave { display: block; width: 100%; max-width: 640px; height: 48px; margin: 20px auto 0; opacity: 0.55; }
+
+/* While the verdict is open the screen must still fit in 720px, or the
+   NEXT button clips below the fold (seen in screenshots). Shrink the
+   prompt, tighten the gaps, hide the decorative wave. */
+#screen-play.feedback-open .prompt-word { font-size: 64px; }
+#screen-play.feedback-open .prompt-hint { margin-bottom: 10px; }
+#screen-play.feedback-open .btn.no-twin { padding: 12px 20px; }
+#screen-play.feedback-open .wave { display: none; }
+#screen-play.feedback-open .feedback { margin-top: 12px; padding: 10px 18px; }
+#screen-play.feedback-open .feedback-title { font-size: 30px; }
+#screen-play.feedback-open .feedback-points { margin-bottom: 8px; }
+
+/* ---------- juice (see feel.js) ---------- */
+@keyframes juice-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes juice-pop {
+  0% { transform: scale(0.94); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+@keyframes juice-pop-big {
+  0% { transform: scale(0.9); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes juice-flash-good { 0% { background-color: #0d3b22; } 100% { background-color: transparent; } }
+@keyframes juice-flash-bad { 0% { background-color: #3b0d1c; } 100% { background-color: transparent; } }
+#app.shake { animation: juice-shake 0.35s ease; }
+#screen-play.flash-good { animation: juice-flash-good 0.45s ease-out; }
+#screen-play.flash-bad { animation: juice-flash-bad 0.45s ease-out; }
+.feedback.pop { animation: juice-pop 0.25s ease-out; }
+.feedback-points.pop { animation: juice-pop 0.25s ease-out; }
+.feedback-points.pop-big { animation: juice-pop-big 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  #app.shake, #screen-play.flash-good, #screen-play.flash-bad,
+  .feedback.pop, .feedback-points.pop, .feedback-points.pop-big { animation: none; }
+  .dot.current { transform: none; }
+}
+
+/* ---------- end screen ---------- */
+.end-title { font-size: 64px; }
+.final-label { font-size: 17px; letter-spacing: 0.18em; color: #9d8cff; font-weight: bold; margin-top: 22px; }
+.final-score { font-size: 110px; font-weight: 900; color: #ffd23f; line-height: 1; font-variant-numeric: tabular-nums; }
+.final-verdict { font-size: 26px; margin: 10px 0 26px; }
+.stats { display: flex; gap: 12px; justify-content: center; margin-bottom: 22px; }
+.stat {
+  background: #1a1a2e; border: 2px solid #33335c; border-radius: 12px;
+  padding: 16px 22px; display: flex; flex-direction: column; min-width: 150px;
+}
+.stat-value { font-size: 36px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.stat-label { font-size: 13px; letter-spacing: 0.15em; color: #8a8aa3; font-weight: bold; }
+.hardest { font-size: 19px; color: #b9b9c9; margin-bottom: 24px; }
+.hardest b { color: #ffd23f; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 60px; }
+  .prompt-word { font-size: 72px; }
+  .example-word { font-size: 36px; }
+  .answer-row { flex-direction: column; }
+  .hud-value { font-size: 20px; }
+}
